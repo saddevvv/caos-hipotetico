@@ -5,7 +5,7 @@ import motor as m
 from motor import *
 g, sal = sys.argv[1:3]; prueba = "--prueba" in sys.argv
 E = json.load(open(g))["escenas"]; d = "/tmp/kit/"+os.path.basename(g)[:-5]; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
-tm, T = m._voz(E, d+"/a.wav", .97); json.dump(dict(T=T, tm=tm), open(d+"/t.json","w"))
+tm, T = m._voz(E, d+"/a.wav"); json.dump(dict(T=T, tm=tm), open(d+"/t.json","w"))
 subprocess.check_call(["node", os.path.join(os.path.dirname(__file__),"motor3d.js"), g[:-5]+".escena.js", d+"/t.json", d+"/f"], env={**os.environ, "PASO":"15" if prueba else "1"})
 def rot(D, xy, t, z, col):
     while D.textlength(t, font=fuente(z)) > 920: z -= 4

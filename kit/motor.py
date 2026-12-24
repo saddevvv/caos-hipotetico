@@ -8,18 +8,19 @@ warnings.filterwarnings("ignore")
 W, H, FPS = 1080, 1920, 30
 FONDO, AMARILLO, ROJO = (17,19,33), (250,200,60), (232,72,85)
 PALETA = [ROJO,(250,163,7),(46,196,182),(92,107,240),(236,239,244),(160,90,220)]
-VOZ = "/tmp/kit/vits-piper-es_ES-davefx-medium/es_ES-davefx-medium.onnx"
 def fuente(z, peso="ExtraBold"): return ImageFont.truetype(f"/usr/share/fonts/opentype/inter/Inter-{peso}.otf", z)
 def texto(D, xy, t, z, color="white", ancho=940):
     while D.textlength(t, font=fuente(z)) > ancho: z -= 4
     D.text(xy, t, font=fuente(z), fill=color, anchor="mm")
-def _voz(escenas, salida, ritmo):
-    from piper import PiperVoice, SynthesisConfig
-    v = PiperVoice.load(VOZ); a, tm, p = [], [], 0
+def _voz(escenas, salida, ritmo=1.05):
+    """Voz elegida por el dueño: Supertonic 3, estilo M1, español."""
+    os.environ["HF_HUB_DISABLE_XET"] = "1"
+    from supertonic import TTS
+    v = TTS(auto_download=True); est = v.get_voice_style(voice_name="M1"); sr = v.sample_rate; a, tm, p = [], [], 0
     for e in escenas:
-        cs = list(v.synthesize(e["voz"], SynthesisConfig(length_scale=ritmo))); sr = cs[0].sample_rate
-        y = np.concatenate([c.audio_float_array for c in cs]); tm.append((p/sr, (p+len(y))/sr))
-        y = np.concatenate([y, np.zeros(int(.28*sr))]); a.append(y); p += len(y)
+        y = np.asarray(v.synthesize(e["voz"], voice_style=est, lang="es", total_steps=12, speed=ritmo)[0]).squeeze()
+        on = np.where(np.abs(y) > .012)[0]; y = y[max(0,on[0]-int(.04*sr)):on[-1]+int(.1*sr)]   # recorta silencios
+        tm.append((p/sr, (p+len(y))/sr)); y = np.concatenate([y, np.zeros(int(.2*sr))]); a.append(y); p += len(y)
     a = np.concatenate(a+[np.zeros(sr//2)])
     with wave.open(salida, "wb") as w:
         w.setparams((1,2,sr,0,"NONE","")); w.writeframes((a*32000).clip(-32767,32767).astype("<i2").tobytes())
@@ -40,7 +41,7 @@ def _frame(a):
     while j < len(L)-1 and q >= L[j]: q -= L[j]; j += 1
     texto(D, (W/2,470), ch[j], 86)
     im.save(f"{_dir}/{i:05}.jpg", quality=93)
-def montar(escenas, dibujar, salida, ritmo=.97):
+def montar(escenas, dibujar, salida, ritmo=1.05):
     """Zona libre para dibujar: y de 560 a 1500 (abajo tapa la interfaz de Shorts), x de 60 a 960."""
     global _E, _dib, _dir
     _E, _dib = escenas, dibujar; _dir = "/tmp/kit/fr_"+os.path.basename(salida); shutil.rmtree(_dir, ignore_errors=True); os.makedirs(_dir)
