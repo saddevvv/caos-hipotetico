@@ -1,0 +1,53 @@
+"""Motor de Shorts de Caos Hipotético: voz, subtítulos y montaje.
+Cada guion define ESCENAS y su propia función dibujar(D, im, s). Ver guiones/001_*.py."""
+import os, glob, wave, shutil, subprocess, warnings
+from multiprocessing import Pool
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+warnings.filterwarnings("ignore")
+W, H, FPS = 1080, 1920, 30
+FONDO, AMARILLO, ROJO = (17,19,33), (250,200,60), (232,72,85)
+PALETA = [ROJO,(250,163,7),(46,196,182),(92,107,240),(236,239,244),(160,90,220)]
+VOZ = "/tmp/kit/vits-piper-es_ES-davefx-medium/es_ES-davefx-medium.onnx"
+def fuente(z, peso="ExtraBold"): return ImageFont.truetype(f"/usr/share/fonts/opentype/inter/Inter-{peso}.otf", z)
+def texto(D, xy, t, z, color="white", ancho=940):
+    while D.textlength(t, font=fuente(z)) > ancho: z -= 4
+    D.text(xy, t, font=fuente(z), fill=color, anchor="mm")
+def _voz(escenas, salida, ritmo):
+    from piper import PiperVoice, SynthesisConfig
+    v = PiperVoice.load(VOZ); a, tm, p = [], [], 0
+    for e in escenas:
+        cs = list(v.synthesize(e["voz"], SynthesisConfig(length_scale=ritmo))); sr = cs[0].sample_rate
+        y = np.concatenate([c.audio_float_array for c in cs]); tm.append((p/sr, (p+len(y))/sr))
+        y = np.concatenate([y, np.zeros(int(.28*sr))]); a.append(y); p += len(y)
+    a = np.concatenate(a+[np.zeros(sr//2)])
+    with wave.open(salida, "wb") as w:
+        w.setparams((1,2,sr,0,"NONE","")); w.writeframes((a*32000).clip(-32767,32767).astype("<i2").tobytes())
+    return tm, len(a)/sr
+def _trozos(t):
+    r, c = [], []
+    for w in t.split():
+        c.append(w)
+        if len(c) == 3 or w[-1] in ".,:;?!": r.append(" ".join(c)); c = []
+    return r + ([" ".join(c)] if c else [])
+def _frame(a):
+    i, tm = a; t = i/FPS; k = max(j for j in range(len(tm)) if tm[j][0] <= t+1e-6)
+    ini, fin = tm[k]; e = _E[k]; im = Image.new("RGB", (W,H), FONDO); D = ImageDraw.Draw(im)
+    # s: k=índice de escena, t=segundos totales, te=segundos en la escena, p=progreso 0..1, dur, e=escena
+    _dib(D, im, dict(k=k, t=t, te=t-ini, p=min(1,(t-ini)/(fin-ini)), dur=fin-ini, e=e))
+    if e.get("rotulo"): texto(D, (W/2,300), e["rotulo"], 120, AMARILLO)
+    ch = _trozos(e.get("sub") or e["voz"]); L = [len(c)+3 for c in ch]; q = min(.999,(t-ini)/(fin-ini))*sum(L); j = 0
+    while j < len(L)-1 and q >= L[j]: q -= L[j]; j += 1
+    texto(D, (W/2,470), ch[j], 86)
+    im.save(f"{_dir}/{i:05}.jpg", quality=93)
+def montar(escenas, dibujar, salida, ritmo=.97):
+    """Zona libre para dibujar: y de 560 a 1500 (abajo tapa la interfaz de Shorts), x de 60 a 960."""
+    global _E, _dib, _dir
+    _E, _dib = escenas, dibujar; _dir = "/tmp/kit/fr_"+os.path.basename(salida); shutil.rmtree(_dir, ignore_errors=True); os.makedirs(_dir)
+    wav = _dir+".wav"; tm, T = _voz(escenas, wav, ritmo)
+    with Pool() as p: p.map(_frame, [(i,tm) for i in range(int(T*FPS))], 20)
+    subprocess.check_call(["ffmpeg","-y","-loglevel","error","-framerate","30","-i",_dir+"/%05d.jpg","-i",wav,"-af","loudnorm=I=-14:TP=-2","-ar","48000","-c:v","libx264","-crf","19","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-shortest","-movflags","+faststart",salida])
+    n = len(tm); hoja = Image.new("RGB", (270*n,480))
+    for q,(a,b) in enumerate(tm): hoja.paste(Image.open(f"{_dir}/{int((a+b)/2*FPS):05}.jpg").resize((270,480)), (270*q,0))
+    hoja.save("/tmp/kit/revision.png"); shutil.rmtree(_dir)
+    print(f"{salida} {T:.1f}s  revisa /tmp/kit/revision.png")
