@@ -1,0 +1,51 @@
+{
+ "titulo": "¿Y si las piezas de Tetris pesaran de verdad?",
+ "descripcion": "Un tablero de Tetris de 10 x 20, pero cada cuadrito es un cubo de hormigón de 1 metro (2.400 kg). Cada pieza pesa 9,6 toneladas y el tablero lleno, 480.\n\n¿Qué pieza te daría más miedo? Dímelo en los comentarios.\n\nCaída calculada desde 20 metros sin contar el aire. Voz sintética y animación 3D propia. No es un vídeo oficial de Tetris.\n\n#tetris #ysi #videojuegos",
+ "etiquetas": [
+  "tetris",
+  "y si",
+  "que pasaria si",
+  "fisica",
+  "hormigon",
+  "curiosidades videojuegos",
+  "juegos retro"
+ ],
+ "escenas": [
+  {
+   "rotulo": "¿Y SI...?",
+   "voz": "¿Y si las piezas de Tetris pesaran de verdad?"
+  },
+  {
+   "rotulo": "2.400 KILOS",
+   "voz": "Imagina que cada cuadrito es un cubo de hormigón de un metro. Pesa dos mil cuatrocientos kilos.",
+   "sub": "Imagina que cada cuadrito es un cubo de hormigón de 1 metro. Pesa 2.400 kilos."
+  },
+  {
+   "rotulo": "CASI 10 TONELADAS",
+   "voz": "Una pieza son cuatro cubos: casi diez toneladas. Como seis coches juntos."
+  },
+  {
+   "rotulo": "A 71 KM/H",
+   "voz": "Si cae desde lo alto del tablero, llega al suelo a setenta y un kilómetros por hora.",
+   "sub": "Si cae desde lo alto del tablero, llega al suelo a 71 km/h."
+  },
+  {
+   "rotulo": "24 TONELADAS",
+   "voz": "Cada línea que completas son veinticuatro toneladas que desaparecen de golpe.",
+   "sub": "Cada línea que completas son 24 toneladas que desaparecen de golpe."
+  },
+  {
+   "rotulo": "480 TONELADAS",
+   "voz": "Y el tablero lleno pesa cuatrocientas ochenta toneladas. Más que un Boeing siete cuatro siete cargado.",
+   "sub": "Y el tablero lleno pesa 480 toneladas. Más que un Boeing 747 cargado."
+  },
+  {
+   "rotulo": "GAME OVER",
+   "voz": "Aquí perder no es ver un cartel. Es tener un edificio cayéndote encima."
+  },
+  {
+   "rotulo": "¿Y TÚ?",
+   "voz": "¿Qué pieza te daría más miedo?"
+  }
+ ]
+}

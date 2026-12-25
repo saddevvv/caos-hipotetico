@@ -1,0 +1,54 @@
+{
+ "titulo": "¿Y si GTA VI tuviera los radares de España?",
+ "descripcion": "Conducir como en GTA con la tabla de multas española en ciudad (límite de 50 km/h). Spoiler: los puntos duran tres radares.\n\n¿Cuánto te duraría a ti? Dímelo en los comentarios.\n\nCuentas hechas con un carnet de 12 puntos. Voz sintética y animación 3D propia. No es un vídeo oficial de GTA ni está aprobado por Rockstar Games.\n\n#gta6 #ysi #videojuegos",
+ "etiquetas": [
+  "gta 6",
+  "gta vi",
+  "radares españa",
+  "multas",
+  "y si",
+  "que pasaria si",
+  "curiosidades videojuegos"
+ ],
+ "escenas": [
+  {
+   "rotulo": "¿Y SI...?",
+   "voz": "¿Y si GTA seis tuviera los radares de España?",
+   "sub": "¿Y si GTA VI tuviera los radares de España?"
+  },
+  {
+   "rotulo": "RADAR 1",
+   "voz": "Vas a setenta en una calle de cincuenta. Cien euros.",
+   "sub": "Vas a 70 en una calle de 50. Cien euros."
+  },
+  {
+   "rotulo": "RADAR 2",
+   "voz": "Aceleras a cien. Quinientos euros y seis puntos menos.",
+   "sub": "Aceleras a 100. 500 euros y 6 puntos menos."
+  },
+  {
+   "rotulo": "RADAR 3",
+   "voz": "Otro más, a ciento cinco. Seiscientos euros y otros seis puntos.",
+   "sub": "Otro más, a 105. 600 euros y otros 6 puntos."
+  },
+  {
+   "rotulo": "CERO PUNTOS",
+   "voz": "Tenías doce puntos. Tres radares y te quedas a cero.",
+   "sub": "Tenías 12 puntos. Tres radares y te quedas a cero."
+  },
+  {
+   "rotulo": "A 200 KM/H",
+   "voz": "Pero en GTA se va a doscientos. Y en ciudad, eso ya no es una multa: es un delito.",
+   "sub": "Pero en GTA se va a 200. Y en ciudad, eso ya no es una multa: es un delito."
+  },
+  {
+   "rotulo": "¿CÁRCEL?",
+   "voz": "Te pueden caer de tres a seis meses de prisión. Sin haber robado ni el coche.",
+   "sub": "Te pueden caer de 3 a 6 meses de prisión. Sin haber robado ni el coche."
+  },
+  {
+   "rotulo": "¿Y TÚ?",
+   "voz": "¿Cuántos minutos te duraría el carnet?"
+  }
+ ]
+}
