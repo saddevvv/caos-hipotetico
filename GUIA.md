@@ -27,3 +27,6 @@ Resumen corto para el dueño: visitas, suscriptores, mejor y peor vídeo, qué s
 
 ## Avisar enseguida y no improvisar
 Reclamación de copyright, aviso de YouTube, Windsor desconectado o pidiendo pagar, o dos fallos seguidos de subida.
+
+## Vídeos pendientes
+Antes de crear, mirar en HISTORIAL.md qué vídeos entregados no están en el canal: cuentan para los 3 del día y se suben primero.
