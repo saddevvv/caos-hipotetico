@@ -2,10 +2,10 @@
 Canal: Shorts de «¿Y si…?» sobre videojuegos, en español que se entienda igual en España y en Latinoamérica.
 Con Buffer conectado: 5 al día, a las 18:00, 20:00, 22:00, 00:00 y 02:00 (Europe/Madrid), que es la tarde en América. Sin Buffer: 3 al día.
 
-## Lo aprendido con los datos (manda sobre lo demás)
-- El público es sobre todo de Latinoamérica. Nada de temas o chistes que solo se pillen en España; ciudades y ejemplos de México, Colombia, Argentina, Perú... Evitar palabras solo de España (AVE, billete, carnet, coche si se puede evitar).
-- Primer rótulo = el tema en 2 o 3 palabras («¿NETHER REAL?»), nunca «¿Y SI...?»: mucha gente decide en el primer segundo.
-- La imagen más espectacular, antes del segundo 3. La explicación va después: en el 002 la gente se iba del segundo 4 al 7, mientras se explicaba cómo es el juego normal.
+## Reglas de contenido (mandan sobre lo demás)
+- Escribir para toda Latinoamérica y España. Nada de temas o chistes que solo se pillen en España; ciudades y ejemplos de México, Colombia, Argentina, Perú... Evitar palabras solo de España (AVE, billete, carnet, coche si se puede evitar).
+- Primer rótulo = el tema en 2 o 3 palabras («¿NETHER REAL?»), nunca «¿Y SI...?».
+- La imagen más espectacular, antes del segundo 3. La explicación va después y no pasa de una frase seguida.
 - Cada 3 o 4 segundos, algo nuevo en pantalla. No dar dos veces el mismo dato.
 - Última escena: rótulo SUSCRÍBETE, la pregunta y un motivo para suscribirse. Variar la frase.
 - Más de la mitad de los vídeos, de Minecraft; el resto, juegos que conozca todo el mundo.
@@ -43,4 +43,4 @@ Reclamación de copyright, aviso de YouTube, Windsor desconectado o pidiendo pag
 Antes de crear, mirar en HISTORIAL.md qué vídeos entregados no están en el canal: cuentan para los del día y se suben primero.
 
 ## Datos privados
-El repo es público: en HISTORIAL.md solo las visitas, que ya se ven en YouTube. Nada de retención, países ni suscriptores por vídeo.
+El repo es público: solo las visitas, que ya se ven en YouTube. Nada de retención, países ni suscriptores por vídeo, ni aquí ni en HISTORIAL.md.
