@@ -1,5 +1,5 @@
 // Fuera: calle con un portal. Dentro: puente sobre un mar de lava, avance hacia -z (tramo de 40 m repetido).
-const L = 40, REAL = [0, .064, 30, 505, 10770, 0, 0, 0], NOM = ['', 'PASO A PASO', 'CASA → TRABAJO', 'MADRID → BARCELONA', 'MADRID → TOKIO', '', '', ''];
+const L = 40, REAL = [0, .064, 30, 461, 7392, 0, 0, 0], NOM = ['', 'PASO A PASO', 'CASA → TRABAJO', 'CD. DE MÉXICO → GUADALAJARA', 'CD. DE MÉXICO → BUENOS AIRES', '', '', ''];
 let calle, tramos = [], lava, yo, portal, velo, bichos = [], bolas = [], chispa = [], cubo, vapor = [], agua, hx, ht, hud, prev = '';
 window.ESCENA = {
   crear({ THREE, scene, cam, pixel, bloques, caja, muneco, rnd }) {
