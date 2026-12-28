@@ -1,0 +1,37 @@
+{
+ "zona_horaria": "Europe/Madrid",
+ "videos": [
+  {
+   "id": "007",
+   "publicar": "2026-12-28T22:00",
+   "titulo": "¿Y si los portales del Nether existieran de verdad?",
+   "url": "https://raw.githubusercontent.com/saddevvv/caos-hipotetico/764f5951f037a2611361a9f20c1a1db9af5d75df/007_portal_nether.mp4",
+   "descripcion": "En el Nether de Minecraft, cada bloque equivale a 8 del mundo normal. Con un portal en casa, trabajar a 30 km sería un paseo de menos de 15 minutos.\n\n¿Lo cruzarías cada mañana? Dímelo en los comentarios.\n\nCuentas en línea recta y a la velocidad del juego: 4,3 m/s andando y 5,6 m/s corriendo. Voz sintética y animación 3D propia. No es un vídeo oficial de Minecraft ni está aprobado por Mojang o Microsoft.\n\n#minecraft #ysi #videojuegos",
+   "etiquetas": [
+    "minecraft",
+    "nether",
+    "portal del nether",
+    "y si",
+    "que pasaria si",
+    "curiosidades minecraft",
+    "minecraft español"
+   ]
+  },
+  {
+   "id": "004",
+   "publicar": "2026-12-29T00:00",
+   "titulo": "¿Y si las piezas de Tetris pesaran de verdad?",
+   "url": "https://raw.githubusercontent.com/saddevvv/caos-hipotetico/764f5951f037a2611361a9f20c1a1db9af5d75df/004_tetris_hormigon.mp4",
+   "descripcion": "Un tablero de Tetris de 10 x 20, pero cada cuadrito es un cubo de hormigón de 1 metro (2.400 kg). Cada pieza pesa 9,6 toneladas y el tablero lleno, 480.\n\n¿Qué pieza te daría más miedo? Dímelo en los comentarios.\n\nCaída calculada desde 20 metros sin contar el aire. Voz sintética y animación 3D propia. No es un vídeo oficial de Tetris.\n\n#tetris #ysi #videojuegos",
+   "etiquetas": [
+    "tetris",
+    "y si",
+    "que pasaria si",
+    "fisica",
+    "hormigon",
+    "curiosidades videojuegos",
+    "juegos retro"
+   ]
+  }
+ ]
+}

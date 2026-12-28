@@ -27,4 +27,7 @@ if __name__ == "__main__":
     hoja.save("/tmp/kit/revision.png")
     if not prueba:
         subprocess.check_call(["ffmpeg","-y","-loglevel","error","-framerate","30","-i",d+"/f/%05d.jpg","-i",d+"/a.wav","-af","loudnorm=I=-14:TP=-2","-ar","48000","-c:v","libx264","-preset","medium","-crf","25","-maxrate","4M","-bufsize","8M","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-shortest","-movflags","+faststart",sal])
+        if os.path.getsize(sal) > 9.4e6:  # Chrome no deja subir 10 MB o más
+            b = str(int(9.3e6*8*.98/T-162000)); x = ["ffmpeg","-y","-loglevel","error","-i",sal,"-c:v","libx264","-preset","slow","-b:v",b,"-passlogfile",d+"/p","-pix_fmt","yuv420p"]
+            subprocess.check_call(x+["-an","-pass","1","-f","null","-"]); subprocess.check_call(x+["-pass","2","-c:a","copy","-movflags","+faststart",d+"/l.mp4"]); shutil.move(d+"/l.mp4", sal)
     shutil.rmtree(d); print(f"{T:.1f}s revisa /tmp/kit/revision.png")
