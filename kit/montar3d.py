@@ -33,9 +33,10 @@ hoja.save(d+".png")
 if not prueba:
     for i in range(N): os.symlink("%d_%d.png" % trozo(i), f"{d}/c/{i:05}.png")
     F = "[0:v]scale=1080:1920:flags=lanczos:in_color_matrix=bt601:out_color_matrix=bt709:out_range=tv,format=yuv420p[v];[1:v]scale=out_color_matrix=bt709:out_range=tv,format=yuva420p[c];[v][c]overlay=0:%d[o]" % Y0
-    subprocess.check_call(["ffmpeg","-y","-loglevel","error","-framerate","30","-i",d+"/f/%05d.jpg","-framerate","30","-i",d+"/c/%05d.png","-i",d+"/a.wav","-filter_complex",F,"-map","[o]","-map","2:a","-af","loudnorm=I=-14:TP=-2","-ar","48000",
-        "-c:v","libx264","-preset","medium","-crf","25","-maxrate","4M","-bufsize","8M","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-c:a","aac","-b:a","160k","-shortest","-movflags","+faststart",sal])
-    if os.path.getsize(sal) > 9.4e6:  # Chrome no deja subir 10 MB o más
+    mx = min(4000, int(9.2e6*8/T/1000-165))  # así nunca pasa de 9,4 MB: Chrome no deja subir 10 o más
+    subprocess.check_call(["ffmpeg","-y","-loglevel","error","-framerate","30","-i",d+"/f/%05d.jpg","-framerate","30","-i",d+"/c/%05d.png","-i",d+"/a.wav","-filter_complex",F,"-map","[o]","-map","2:a","-af",m.volumen(d+"/a.wav"),"-ar","48000",
+        "-c:v","libx264","-preset","medium","-crf","25","-maxrate",f"{mx}k","-bufsize",f"{2*mx}k","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-c:a","aac","-b:a","160k","-shortest","-movflags","+faststart",sal])
+    if os.path.getsize(sal) > 9.4e6:  # por si acaso
         b = str(int(9.3e6*8*.98/T-162000)); x = ["ffmpeg","-y","-loglevel","error","-i",sal,"-c:v","libx264","-preset","slow","-b:v",b,"-passlogfile",d+"/p","-pix_fmt","yuv420p"]
         subprocess.check_call(x+["-an","-pass","1","-f","null","-"]); subprocess.check_call(x+["-pass","2","-c:a","copy","-movflags","+faststart",d+"/l.mp4"]); shutil.move(d+"/l.mp4", sal)
 shutil.rmtree(d); print(f"{T:.1f}s revisa {d}.png")
