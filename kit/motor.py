@@ -1,6 +1,6 @@
 """Motor de Shorts de Caos Hipotético: voz, subtítulos y montaje.
 Cada guion define ESCENAS y su propia función dibujar(D, im, s). Ver guiones/001_*.py."""
-import os, glob, wave, shutil, subprocess, warnings
+import os, glob, wave, shutil, hashlib, subprocess, warnings
 from multiprocessing import Pool
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -13,12 +13,17 @@ def texto(D, xy, t, z, color="white", ancho=940):
     while D.textlength(t, font=fuente(z)) > ancho: z -= 4
     D.text(xy, t, font=fuente(z), fill=color, anchor="mm")
 def _voz(escenas, salida, ritmo=1.05):
-    """Voz elegida por el dueño: Supertonic 3, estilo M1, español."""
-    os.environ["HF_HUB_DISABLE_XET"] = "1"
-    from supertonic import TTS
-    v = TTS(auto_download=True); est = v.get_voice_style(voice_name="M1"); sr = v.sample_rate; a, tm, p = [], [], 0
+    """Voz elegida por el dueño: Supertonic 3, estilo M1, español. Cada frase se guarda en /tmp/kit/voz para no repetirla."""
+    os.makedirs("/tmp/kit/voz", exist_ok=True); v = None; a, tm, p = [], [], 0
     for e in escenas:
-        y = np.asarray(v.synthesize(e["voz"], voice_style=est, lang="es", total_steps=12, speed=ritmo)[0]).squeeze()
+        f = "/tmp/kit/voz/"+hashlib.sha1(f"M1|es|12|{ritmo}|{e['voz']}".encode()).hexdigest()+".npz"
+        if not os.path.exists(f):
+            if v is None:
+                os.environ["HF_HUB_DISABLE_XET"] = "1"
+                from supertonic import TTS
+                v = TTS(auto_download=True); est = v.get_voice_style(voice_name="M1")
+            np.savez(f, y=np.asarray(v.synthesize(e["voz"], voice_style=est, lang="es", total_steps=12, speed=ritmo)[0]).squeeze(), sr=v.sample_rate)
+        z = np.load(f); y, sr = z["y"], int(z["sr"])
         on = np.where(np.abs(y) > .012)[0]; y = y[max(0,on[0]-int(.04*sr)):on[-1]+int(.1*sr)]   # recorta silencios
         tm.append((p/sr, (p+len(y))/sr)); y = np.concatenate([y, np.zeros(int(.2*sr))]); a.append(y); p += len(y)
     a = np.concatenate(a+[np.zeros(sr//2)])
@@ -29,8 +34,11 @@ def _trozos(t):
     r, c = [], []
     for w in t.split():
         c.append(w)
-        if len(c) == 3 or w[-1] in ".,:;?!": r.append(" ".join(c)); c = []
-    return r + ([" ".join(c)] if c else [])
+        if w[-1] in ".,:;?!": r.append(c); c = []
+    f = []
+    for c in r + ([c] if c else []):   # cada frase, en trozos de 2 o 3 palabras
+        n = -(-len(c)//3); f += [" ".join(c[len(c)*i//n:len(c)*(i+1)//n]) for i in range(n)]
+    return f
 def _frame(a):
     i, tm = a; t = i/FPS; k = max(j for j in range(len(tm)) if tm[j][0] <= t+1e-6)
     ini, fin = tm[k]; e = _E[k]; im = Image.new("RGB", (W,H), FONDO); D = ImageDraw.Draw(im)

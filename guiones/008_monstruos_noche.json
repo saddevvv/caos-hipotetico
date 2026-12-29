@@ -1,0 +1,49 @@
+{
+ "titulo": "¿Y si de noche salieran monstruos como en Minecraft?",
+ "descripcion": "En Minecraft los monstruos solo aparecen en la oscuridad total, y una antorcha cubre 365 bloques de suelo. Para iluminar Ciudad de México (1.485 km²) harían falta unos 4 millones.\n\n¿Sobrevivirías una noche? Dímelo en los comentarios.\n\nCuentas en terreno plano y con la luz de la antorcha en la versión actual del juego (nivel 14). Voz sintética y animación 3D propia. No es un vídeo oficial de Minecraft ni está aprobado por Mojang o Microsoft.\n\n#minecraft #ysi #videojuegos",
+ "etiquetas": [
+  "minecraft",
+  "monstruos",
+  "zombis",
+  "noche",
+  "y si",
+  "que pasaria si",
+  "curiosidades minecraft"
+ ],
+ "escenas": [
+  {
+   "rotulo": "MONSTRUOS REALES",
+   "voz": "¿Y si de noche salieran monstruos, como en Minecraft?"
+  },
+  {
+   "rotulo": "SOLO A OSCURAS",
+   "voz": "Solo aparecen en la oscuridad total. Donde hay luz, no salen."
+  },
+  {
+   "rotulo": "1 ANTORCHA",
+   "voz": "Una antorcha protege trescientos sesenta y cinco metros cuadrados.",
+   "sub": "Una antorcha protege 365 metros cuadrados."
+  },
+  {
+   "rotulo": "4 MILLONES",
+   "voz": "Para salvar Ciudad de México harían falta cuatro millones.",
+   "sub": "Para salvar Ciudad de México harían falta 4 millones."
+  },
+  {
+   "rotulo": "¿Y SI SE VA LA LUZ?",
+   "voz": "¿Y si se va la luz? Miles de calles a oscuras, todas a la vez."
+  },
+  {
+   "rotulo": "BAJO TU CAMA",
+   "voz": "Y debajo de tu cama tampoco hay luz."
+  },
+  {
+   "rotulo": "SALE EL SOL",
+   "voz": "La buena noticia: cuando sale el sol, los zombis arden."
+  },
+  {
+   "rotulo": "SUSCRÍBETE",
+   "voz": "¿Sobrevivirías una noche? Suscríbete y mañana te cuento otra."
+  }
+ ]
+}

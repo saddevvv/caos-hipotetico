@@ -1,0 +1,53 @@
+{
+ "titulo": "¿Y si toda la humanidad jugara un 1 contra 1?",
+ "descripcion": "En un torneo de 1 contra 1 con los 8.300 millones de personas del planeta, cada ronda elimina a la mitad. Con 33 victorias seguidas te quedas solo.\n\n¿En qué juego llegarías más lejos? Dímelo en los comentarios.\n\nCuentas: 2 elevado a 33 son 8.590 millones, más que toda la humanidad. Población redondeada a partir de los datos de la ONU. Voz sintética y animación 3D propia.\n\n#gamer #ysi #videojuegos",
+ "etiquetas": [
+  "1 contra 1",
+  "1v1",
+  "torneo",
+  "humanidad",
+  "y si",
+  "que pasaria si",
+  "matematicas curiosas"
+ ],
+ "escenas": [
+  {
+   "rotulo": "TODOS CONTRA TODOS",
+   "voz": "¿Y si toda la humanidad jugara un uno contra uno?",
+   "sub": "¿Y si toda la humanidad jugara un 1 contra 1?"
+  },
+  {
+   "rotulo": "SI PIERDES, FUERA",
+   "voz": "Somos ocho mil trescientos millones. Y si pierdes, desapareces.",
+   "sub": "Somos 8.300 millones. Y si pierdes, desapareces."
+  },
+  {
+   "rotulo": "RONDA 1",
+   "voz": "Primera ronda: se va medio planeta."
+  },
+  {
+   "rotulo": "RONDA 10",
+   "voz": "En la diez quedan ocho millones. Como todo Bogotá.",
+   "sub": "En la 10 quedan 8 millones. Como todo Bogotá."
+  },
+  {
+   "rotulo": "RONDA 20",
+   "voz": "En la veinte, ocho mil. Caben en un estadio pequeño.",
+   "sub": "En la 20, unos 8.000. Caben en un estadio pequeño."
+  },
+  {
+   "rotulo": "RONDA 30",
+   "voz": "Y en la treinta, solo ocho personas.",
+   "sub": "Y en la 30, solo 8 personas."
+  },
+  {
+   "rotulo": "SOLO 33 VICTORIAS",
+   "voz": "Con treinta y tres victorias seguidas, eres el mejor del mundo.",
+   "sub": "Con 33 victorias seguidas, eres el mejor del mundo."
+  },
+  {
+   "rotulo": "SUSCRÍBETE",
+   "voz": "¿En qué juego ganarías tú? Dímelo y suscríbete."
+  }
+ ]
+}
